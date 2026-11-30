@@ -95,6 +95,10 @@ try {
     'assets/skills/my-create-feature/references/stage-contracts.md',
     'assets/skills/my-create-prd/assets/templates/PRD.simple.tmpl.md',
     'assets/skills/my-create-design/assets/templates/TECH_DESIGN.simple.tmpl.md',
+    'assets/skills/my-render-design-html/assets/review-base.css',
+    'assets/skills/my-render-design-html/assets/review-runtime.js',
+    'assets/skills/my-render-design-html/assets/templates/DESIGN_REVIEW.tmpl.html',
+    'assets/skills/my-render-design-html/references/host-theme-init.md',
   ]) ensure(names.filter(name => name === resource).length === 1, `Missing or duplicate adaptive SDD resource: ${resource}`);
   ensure(!names.some(name => name.startsWith('templates/mai-specs/_templates/simple/')), 'Simple templates must have one source in their owning Skill');
   ensure(!names.some(file => file.startsWith('assets/skills/my-verify-feature/')), 'Retired verification Skill was packaged');
