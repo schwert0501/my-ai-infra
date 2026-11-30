@@ -7,6 +7,7 @@
 - `my-render-design-html` 引入渐进式上下文披露（首次 5 文件白名单探测与 `_design/` 初始化拆分至 `references/host-theme-init.md` 按需读取），主规则精炼至 61 行、壳层模板缩减至 40 行；支持 `editorial`、`sidebar`、`pipeline`、`bento` 4 套版式原型、内置线性 SVG 图标（移除境外 Google Fonts 依赖）及按需加载的国内双源 CDN（主源 `registry.npmmirror.com` + 备源 `cdn.bootcdn.net`，覆盖 Mermaid、Highlight.js 与按需 Apache ECharts，附视口优先分片懒渲染与离线图源/数据表自动展开）。
 - 同步优化 `my-create-design` 简版模板文件变更列指引与首次初始化 `_design/` 收尾报告。
 - 增强 `my-create-prd` 及 PRD 模板：涉及页面布局或多状态交互时，默认在 `prototype/` 下产出贴合宿主设计规范的零构建静态 HTML 高保真原型与逐字一致的克制文案契约。
+- 已发布到 npm `beta` 与 GitHub prerelease。294 项测试、9 组浏览器回归、14 组实际安装包检查及发布后固定版本隔离 `npx` 安装验证通过；稳定版 `latest` 保持 `0.0.15`。
 
 ## 0.0.16-beta.1 — 2026-11-25
 
