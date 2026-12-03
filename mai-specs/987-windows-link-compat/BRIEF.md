@@ -1,4 +1,4 @@
-# 990: Windows 链接与共享规则兼容
+# 987: Windows 链接与共享规则兼容
 
 | 项 | 值 |
 |---|---|
@@ -42,6 +42,7 @@ Windows 上 init/doctor 正确识别 mai 自建链接与已有 CLAUDE.md→AGENT
 - `npm run build:skill`、`npm run lint`、`npm run validate` 均通过。完整的 `npm run verify` 在 Windows 上会因为剩余失败退出非零。
 - 0.0.15 上剩余 29 个失败：28 个在 main 上同样失败，其中 15 个因为用例启动 `/bin/bash` 或 `/bin/sh`（worktree、format hook、CLI 脚本），其余 13 个未逐个归因，0.0.14 时其中 4 个已确认是测试代码直接比较 `fs.readlink` 的原始值；另 1 个是 `refreshRuntimeAssets` 重命名目录时偶发的 `EPERM`，单独重跑 2 次均通过。这些都不在本次范围内。
 - 未验证：Linux/macOS 全量回归、`npm run test:web`、`npm run release:check`，以及独立代码评审。
+- 2026-12-03 合入前复核：因主线已占用 `990`（`990-qoder-deepseek-harness`）、`989`（`989-adaptive-design-html`）与 `988`（`988-rules-source-tracking`），编号顺延为 `987`；macOS 全量 `npm run verify` 与 `npm run release:check` 复核通过。
 
 ## 上下文索引
 

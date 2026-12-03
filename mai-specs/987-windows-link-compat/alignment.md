@@ -1,6 +1,6 @@
 ---
 document: alignment-card
-task: "990-windows-link-compat"
+task: "987-windows-link-compat"
 status: confirmed
 mode: 先看样品
 updated: "2026-11-10"
@@ -54,4 +54,4 @@ updated: "2026-11-10"
 ## 确认记录
 
 - 日期与用户原话：2026-11-10，“确认，开始”（采纳建议：`.gitignore` 忽略策略本次不改）
-- 变更：
+- 变更：2026-12-03，Feature 编号 `990` → `987`（主线已合并 `990-qoder-deepseek-harness`、`989-adaptive-design-html`、`988-rules-source-tracking`）
