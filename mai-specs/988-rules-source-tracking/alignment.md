@@ -1,6 +1,6 @@
 ---
 document: alignment-card
-task: "989-rules-source-tracking"
+task: "988-rules-source-tracking"
 status: confirmed
 mode: 先看样品
 updated: "2026-11-18"
@@ -54,4 +54,4 @@ updated: "2026-11-18"
 ## 确认记录
 
 - 2026-11-18，用户原话：“继续修复”（此前已说明两项待决定事项均建议不动，按建议执行）
-- 变更：旧 → 新 → 原因
+- 变更：2026-12-03，Feature 编号 `989` → `988`（主线已合并 `989-adaptive-design-html`）
