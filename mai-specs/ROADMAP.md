@@ -10,6 +10,8 @@
 
 | 需求 | 标题 | 优先级 | 说明 |
 |---|---|---|---|
+| 989 | [技术方案 HTML 审阅版宿主样式自适应与组件基座固化](989-adaptive-design-html/BRIEF.md) | P1 | 规格：standard；实现与本仓自举完成，含渐进式披露与视口懒渲染优化；294 项测试、9 组浏览器、14 组安装包检查通过；dev，独立代码评审及跨宿主模型行为评测待办。 |
+| 990 | [Qoder 与 DeepSeek Harness 工程规范兼容](990-qoder-deepseek-harness/BRIEF.md) | P1 | 规格：standard；第二方案实现完成，保留 .agents 唯一源；291 项测试、9 组浏览器、14 组安装包检查通过；dev，独立代码评审及认证宿主验收待办。 |
 | 991 | [接入 MiniMax Code 工具](991-minimax-code-adapter/BRIEF.md) | P1 | 规格：standard；按原生目录接入 Skill、规则、格式化 Hook 与用户级角色；实现与自动化验证完成，278 项测试及安装包验收通过；宿主真实发现待验。 |
 | 992 | [统一快捷指令为 Skill](992-prompt-skills/BRIEF.md) | P1 | 规格：simple；review，四个工作流已统一为 Skill；276 项自动化、8 组浏览器、安装包及 Codex/Claude 发现通过，模型行为回归待验。 |
 | 993 | [复用项目既有格式化规范的 Hook](993-project-format-hook/BRIEF.md) | P1 | 规格：standard；实现与自检完成，review；277 项自动化、7 组浏览器回归及安装包验收通过；真实宿主触发与独立代码评审待验。 |

@@ -1,5 +1,24 @@
 # 版本记录
 
+## 0.0.16-beta.2 — 2026-12-01
+
+- 本次为 patch beta，使用 npm `beta` 标签；稳定版 `latest` 保持 `0.0.15`。
+- 重构 `my-render-design-html`：将公共审阅样式（`review-base.css`）与交互运行时（`review-runtime.js`）及首次探测固化的宿主设计规范（`project-theme.json` / `project-theme.css`）收敛至目标项目 `mai-specs/_design/`，单篇 HTML 改为经典 `<link>` + `<script defer>` 精简外链，支持本地 `file://` 零构建直开。
+- `my-render-design-html` 引入渐进式上下文披露（首次 5 文件白名单探测与 `_design/` 初始化拆分至 `references/host-theme-init.md` 按需读取），主规则精炼至 61 行、壳层模板缩减至 40 行；支持 `editorial`、`sidebar`、`pipeline`、`bento` 4 套版式原型、内置线性 SVG 图标（移除境外 Google Fonts 依赖）及按需加载的国内双源 CDN（主源 `registry.npmmirror.com` + 备源 `cdn.bootcdn.net`，覆盖 Mermaid、Highlight.js 与按需 Apache ECharts，附视口优先分片懒渲染与离线图源/数据表自动展开）。
+- 同步优化 `my-create-design` 简版模板文件变更列指引与首次初始化 `_design/` 收尾报告。
+- 增强 `my-create-prd` 及 PRD 模板：涉及页面布局或多状态交互时，默认在 `prototype/` 下产出贴合宿主设计规范的零构建静态 HTML 高保真原型与逐字一致的克制文案契约。
+- 已发布到 npm `beta` 与 GitHub prerelease。294 项测试、9 组浏览器回归、14 组实际安装包检查及发布后固定版本隔离 `npx` 安装验证通过；稳定版 `latest` 保持 `0.0.15`。
+
+## 0.0.16-beta.1 — 2026-11-25
+
+- 本次为 patch beta，使用 npm `beta` 标签；稳定版 `latest` 保持 `0.0.15`。Qoder / DeepSeek 认证会话中的实际发现与事件调度继续单独验收。
+- 包含此前合入的 MiniMax Code 适配：项目 Skill 目录软链、全局角色和格式化 Hook。
+- 新增 Qoder CLI、Qoder CLI CN 与 DeepSeek Harness 工具选择，继续以项目 `.agents` 为唯一源。Qoder Skill 使用目录软链，角色使用受管普通镜像；DeepSeek 原生读取规则与共享 Skill。
+- Qoder 国际/CN 项目入口与 Stop 注册去重，用户级目录分别装配；新工具取消时仅撤回受管文件，保留用户宿主目录和共享配置。
+- CLI/Web 展示能力范围与宿主发现状态。DeepSeek 命名角色、自动 Hook 和 MCP 自动注册保持后续范围；Qoder 注释配置保留原文并提示处理。
+
+- 已发布到 npm `beta` 与 GitHub prerelease。291 项测试、9 组浏览器回归、17 组实际安装包检查及 7 组发布后固定版本检查通过；稳定版 `latest` 保持 `0.0.15`。
+
 ## 0.0.15 — 2026-11-10
 
 - 新增 `my-render-design-html`，将已有 Markdown 技术方案转成同目录同名的 HTML 审阅版，展示架构、数据模型、请求流程、变更文件和核心代码。
