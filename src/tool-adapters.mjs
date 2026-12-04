@@ -42,6 +42,7 @@ export const ADAPTERS = {
     agents: { project: '.qoder/agents', global: '.qoder/agents', mode: 'mirror' },
     cleanup: [],
     description: '支持规则、Skill、角色与自动格式化；角色入口为受管普通文件。',
+    globalDescription: '支持全局 Skill 与角色；项目规则和自动格式化通过 init / sync 接入。',
   },
   qodercn: {
     label: 'Qoder CLI CN', aliases: ['qoder-cn'], family: 'qoder',
@@ -50,6 +51,7 @@ export const ADAPTERS = {
     agents: { project: '.qoder/agents', global: '.qoder-cn/agents', mode: 'mirror' },
     cleanup: [],
     description: '支持规则、Skill、角色与自动格式化；与国际版共用项目入口。',
+    globalDescription: '支持全局 Skill 与角色；项目规则和自动格式化通过 init / sync 接入。',
   },
   dsh: {
     label: 'DeepSeek Harness', aliases: ['deepseek-harness'], family: 'dsh',
@@ -58,6 +60,16 @@ export const ADAPTERS = {
     agents: { project: null, global: null, mode: 'unsupported' },
     cleanup: [],
     description: '支持规则与 Skill；命名角色、自动格式化暂未接入。',
+    globalDescription: '支持全局 Skill；命名角色、自动格式化暂未接入，项目规则通过 init / sync 接入。',
+  },
+  antigravity: {
+    label: 'Antigravity', aliases: ['agy'], family: 'antigravity',
+    roots: { project: '.agents', global: '.agents' },
+    skills: { project: '.agents/skills', global: '.agents/skills', mode: 'source' },
+    agents: { project: '.agents/agents', global: null, mode: 'source' },
+    cleanup: [],
+    description: '直接复用 .agents/ 规则、Skill 与项目角色，并接入 .agents/hooks.json 自动格式化。',
+    globalDescription: '直接复用 ~/.agents/skills 全局 Skill（需 App v2.36.0+ 或 CLI v1.5.16+）；项目规则、角色与格式化通过 init / sync 接入。',
   },
 };
 
@@ -67,7 +79,7 @@ const aliases = Object.fromEntries(Object.entries(ADAPTERS).flatMap(([id, a]) =>
 export const canonicalTool = id => aliases[id] || id;
 export const toolCapabilities = (tools, scope = 'project') => tools.filter(tool => ADAPTERS[tool].description).map(tool => ({
   tool, label: ADAPTERS[tool].label, description: scope === 'global'
-    ? ADAPTERS[tool].family === 'qoder' ? '支持全局 Skill 与角色；项目规则和自动格式化通过 init / sync 接入。' : '支持全局 Skill；命名角色、自动格式化暂未接入，项目规则通过 init / sync 接入。'
+    ? ADAPTERS[tool].globalDescription || ADAPTERS[tool].description
     : ADAPTERS[tool].description, hostVerified: false,
   limitation: '当前按宿主默认目录装配；使用自定义目录或关闭默认发现时，请在宿主核对实际来源。',
 }));

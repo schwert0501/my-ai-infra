@@ -13,7 +13,7 @@ import { hasRetiredPromptLibrary, retiredPrompts } from './retired-prompts.mjs';
 import { discoveryEntries } from './discovery.mjs';
 import { detectFormatting } from '../assets/hooks/my-format/run.mjs';
 import { FORMAT_ASSET, formatHookActions, validFormatState } from './format-hook.mjs';
-import { parseAgent, agentCatalog, addAgentEntries, isManagedAgentPath } from './agents.mjs';
+import { parseAgent, agentCatalog, addAgentEntries, isManagedAgentPath, renderAgentSource } from './agents.mjs';
 import { conflictPolicy, pathInspector, inspectEntry, resolveConflicts, recoveryDirectory, pruneBackups, backupEntry, installEntry, restoreEntry, saveCandidates } from './conflicts.mjs';
 
 export const CONFIG = '.my-ai-infra.json';
@@ -134,7 +134,7 @@ export async function plan(home, project, override, options = {}) {
   const agentPaths = [], agentDependencies = {};
   for (const agent of selectedAgents) {
     const source = `${ASSET_ROOT}/agents/${agent.name}.md`;
-    desired.set(source, { text: agent.content, kind: 'file' }); agentPaths.push(source);
+    desired.set(source, { text: renderAgentSource(agent), kind: 'file' }); agentPaths.push(source);
     const local = await inspect(source);
     const legacyLocal = await inspect(legacyAssetPath(source));
     const effectiveLocal = local?.kind === 'file' ? local : legacyLocal;

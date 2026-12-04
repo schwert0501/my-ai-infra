@@ -36,6 +36,7 @@ export function sourceForEntry(relative) {
     if (relative.startsWith(prefix + '/')) return relative.replace(prefix, SKILL_SOURCE);
   }
   for (const [tool, prefix] of Object.entries(toolPaths('agents'))) {
+    if (ADAPTERS[tool].agents.mode === 'source') continue;
     if (relative.startsWith(prefix + '/')) return derivedAgent(tool, null, relative.slice(prefix.length + 1));
   }
   return null;
@@ -47,7 +48,7 @@ export function validDestination(relative, tool, global = false) {
   const root = ADAPTERS[tool]?.roots[global ? 'global' : 'project'];
   const prefix = root && root + '/';
   // Shared configuration files are owned by the user, never entire-file asset aliases.
-  return prefix && relativePath(relative) && relative.startsWith(prefix) && relative.slice(prefix.length).includes('/') && !relative.startsWith(prefix+'skills/') && !relative.startsWith(prefix+'agents/');
+  return prefix && relativePath(relative) && relative.startsWith(prefix) && relative.slice(prefix.length).includes('/') && !relative.startsWith(prefix+'skills/') && !relative.startsWith(prefix+'agents/') && !relative.startsWith(prefix+'rules/') && !relative.startsWith(prefix+'.generated/');
 }
 export async function sourceRoots(home, type) {
   const current = path.join(home,'assets',type), legacy = path.join(home,type);
@@ -138,7 +139,7 @@ export function addExtensions(desired, extensions, tools, global = false) {
     if (!selected.length) continue;
     for (const [file,text] of Object.entries(asset.contents)) addFile(desired,`${ASSET_ROOT}/${assetRelative(asset,file)}`,text);
     const source = `${ASSET_ROOT}/${assetRelative(asset)}`;
-    for (const target of new Set(selected.map(tool => targets[tool]))) addLink(desired,target,source);
+    for (const target of new Set(selected.map(tool => targets[tool]))) if (target !== source) addLink(desired,target,source);
   }
 }
 

@@ -12,6 +12,7 @@ export const FORMAT_CONFIGS = {
   cursor: { path: '.cursor/hooks.json', event: 'stop', version: 1 },
   copilot: { path: '.github/hooks/my-ai-infra-format.json', event: 'Stop', version: 1 },
   mcode: { path: '.minimax/hooks.json', event: 'Stop', grouped: true, timeout: 10 },
+  antigravity: { path: '.agents/hooks.json', event: 'Stop', named: 'my-ai-infra-format' },
 };
 // MiniMax Code accepts a handler timeout of 1 to 10 seconds; other hosts allow 30.
 const DEFAULT_TIMEOUT = 30;
@@ -51,29 +52,49 @@ export async function formatHookActions(root, tools, enabled, previous, inspect)
       let document;
       try { document = before ? JSON.parse(before.text) : {}; }
       catch { throw Error('当前配置含注释或无法解析，已保留原文件。请使用宿主设置注册格式化 Hook，或将配置整理为有效 JSON 后重新预览。'); }
-      if (!object(document) || document.hooks !== undefined && !object(document.hooks)) throw Error('宿主 Hook 配置结构无效');
+      if (!object(document) || (!spec.named && document.hooks !== undefined && !object(document.hooks))) throw Error('宿主 Hook 配置结构无效');
       if (spec.version && document.version !== undefined && document.version !== spec.version) throw Error('宿主 Hook 配置版本不受支持');
-      const groups = Object.hasOwn(document.hooks || {}, spec.event) ? document.hooks[spec.event] : [];
-      if (!Array.isArray(groups)) throw Error(`${spec.event} 必须为数组`);
-      const existing = [];
-      for (const group of groups) {
-        if (!object(group) || spec.grouped && !Array.isArray(group.hooks)) throw Error(`${spec.event} Hook 条目结构无效`);
-        if (spec.grouped && group.hooks.some(owned) && Object.keys(group).some(key => key !== 'hooks')) throw Error('格式化 Hook 的匹配条件已被用户修改，请核对后同步');
-        for (const item of spec.grouped ? group.hooks : [group]) if (owned(item)) existing.push(item);
-      }
-      if (existing.some(item => !isDeepStrictEqual(item, old?.formatHook || wanted))) throw Error('格式化 Hook 已被用户修改，请核对后同步');
       const updated = structuredClone(document);
-      const kept = [];
-      for (const group of groups) {
-        if (spec.grouped) {
-          const hooks = group.hooks.filter(item => !owned(item));
-          if (hooks.length || !group.hooks.some(owned)) kept.push({ ...group, hooks });
-        } else if (!owned(group)) kept.push(group);
+      if (spec.named) {
+        const container = Object.hasOwn(document, spec.named) ? document[spec.named] : {};
+        if (!object(container) || (container.enabled !== undefined && typeof container.enabled !== 'boolean')) throw Error('宿主 Hook 配置结构无效');
+        const groups = Object.hasOwn(container, spec.event) ? container[spec.event] : [];
+        if (!Array.isArray(groups)) throw Error(`${spec.event} 必须为数组`);
+        const existing = [];
+        for (const item of groups) {
+          if (!object(item)) throw Error(`${spec.event} Hook 条目结构无效`);
+          if (owned(item)) existing.push(item);
+        }
+        if (existing.some(item => !isDeepStrictEqual(item, old?.formatHook || wanted))) throw Error('格式化 Hook 已被用户修改，请核对后同步');
+        const kept = groups.filter(item => !owned(item));
+        if (active) kept.push(wanted);
+        if (kept.length) updated[spec.named] = { ...container, [spec.event]: kept };
+        else if (Object.hasOwn(updated, spec.named)) {
+          delete updated[spec.named][spec.event];
+          if (!Object.keys(updated[spec.named]).length) delete updated[spec.named];
+        }
+      } else {
+        const groups = Object.hasOwn(document.hooks || {}, spec.event) ? document.hooks[spec.event] : [];
+        if (!Array.isArray(groups)) throw Error(`${spec.event} 必须为数组`);
+        const existing = [];
+        for (const group of groups) {
+          if (!object(group) || spec.grouped && !Array.isArray(group.hooks)) throw Error(`${spec.event} Hook 条目结构无效`);
+          if (spec.grouped && group.hooks.some(owned) && Object.keys(group).some(key => key !== 'hooks')) throw Error('格式化 Hook 的匹配条件已被用户修改，请核对后同步');
+          for (const item of spec.grouped ? group.hooks : [group]) if (owned(item)) existing.push(item);
+        }
+        if (existing.some(item => !isDeepStrictEqual(item, old?.formatHook || wanted))) throw Error('格式化 Hook 已被用户修改，请核对后同步');
+        const kept = [];
+        for (const group of groups) {
+          if (spec.grouped) {
+            const hooks = group.hooks.filter(item => !owned(item));
+            if (hooks.length || !group.hooks.some(owned)) kept.push({ ...group, hooks });
+          } else if (!owned(group)) kept.push(group);
+        }
+        if (active) kept.push(spec.grouped ? { hooks: [wanted] } : wanted);
+        if (kept.length) { updated.hooks ||= {}; updated.hooks[spec.event] = kept; }
+        else if (updated.hooks) { delete updated.hooks[spec.event]; if (!Object.keys(updated.hooks).length) delete updated.hooks; }
+        if (active && spec.version) updated.version = spec.version;
       }
-      if (active) kept.push(spec.grouped ? { hooks: [wanted] } : wanted);
-      if (kept.length) { updated.hooks ||= {}; updated.hooks[spec.event] = kept; }
-      else if (updated.hooks) { delete updated.hooks[spec.event]; if (!Object.keys(updated.hooks).length) delete updated.hooks; }
-      if (active && spec.version) updated.version = spec.version;
       // Keep even empty user files; removal only withdraws this registration.
       const after = before === null && !active ? null : { kind: 'file', text: isDeepStrictEqual(document, updated) && before ? before.text : json(updated) };
       const action = { path: spec.path, before, after, action: after?.text === before?.text ? 'noop' : before === null ? 'create' : 'update', note: active ? '合并项目格式化 Hook，保留其他宿主设置' : '撤回项目格式化 Hook，保留其他宿主设置' };

@@ -38,7 +38,7 @@ export function discoveryEntries(p, phase = 'plan') {
         add(tool,'agents',name,null,dsh ? '在主会话显式调用对应评审 Skill' : `由主 Agent 直接委派给 ${name}`,dsh ? '当前适配器暂未接入 DeepSeek Agent Preset 注册与允许委派列表。' : 'MiniMax Code 只在用户级目录注册自定义 Agent，项目内不装配角色入口；请执行 mai setup 安装用户级角色。');
         continue;
       }
-      add(tool,'agents',name,`${directory}/${agentFilename(tool,name)}`,tool === 'claudecode' ? `/agents 查看；请求委派给 ${name}` : tool === 'copilot' ? `在 Agent 选择器选择 ${name}` : `请求主 Agent 委派给 ${name}`);
+      add(tool,'agents',name,`${directory}/${agentFilename(tool,name)}`,tool === 'claudecode' ? `/agents 查看；请求委派给 ${name}` : tool === 'copilot' ? `在 Agent 选择器选择 ${name}` : tool === 'antigravity' ? `请求主 Agent 委派给 ${name} 或在 /agents 切换` : `请求主 Agent 委派给 ${name}`);
       const entry = entries.at(-1);
       entry.status = combinedState([entry.status, ...(p.agentDependencies?.[name] || []).map(skill => state(skillEntry(tool,skill)))]);
     }
