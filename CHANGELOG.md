@@ -6,6 +6,7 @@
 - 内置角色源（`assets/agents/*.md`）改用标准相对 Skill 链接 `../skills/<名称>/SKILL.md`（继续兼容旧版 `{{SKILL:名称}}` 个人角色源），消除 `.agents/agents/` 中未渲染占位符并使 Antigravity 直接可用。
 - 新增 Antigravity 自动格式化 Hook 支持：按命名顶层对象与扁平 `Stop` 数组语义合并 `.agents/hooks.json`（保留用户其他命名 Hook 及 `enabled` 开关），并在 `my-format/run.mjs` 补充 `continuationActive`、`executionNum`、`fullyIdle`、`error` 与 `terminationReason` 守卫。
 - 合入 `0.0.16-beta.1`、`0.0.16-beta.2` 与后续修复：MiniMax Code / Qoder CLI / Qoder CLI CN / DeepSeek Harness 适配、`my-render-design-html` 外链基座与 `my-create-prd` 零构建原型增强、Windows 链接与共享规则兼容、以及 `.gitignore` 受管区块保留 `.agents/rules/` 版本追踪。
+- 已发布到 npm `latest` 与 GitHub Release。304 项自动化测试、9 组浏览器回归、17 组实际安装包验收（含 Codex / Claude 真实发现）及发布后固定版本隔离 `npx` 验收全部通过。
 
 ## 0.0.16-beta.2 — 2026-12-01
 
