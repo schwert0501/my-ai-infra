@@ -1,5 +1,12 @@
 # 版本记录
 
+## 0.0.16 — 2026-12-04
+
+- 新增 Google Antigravity 工具适配（工具 ID `antigravity`，别名 `agy`），按最小扩展原则直接复用 `.agents/` 规则、`skills/` 与 `agents/` 项目源文件，以及 `~/.agents/skills/` 全局 Skill（需 App `v2.36.0+` 或 CLI `v1.5.16+`）；取消选择时仅撤回受管记录，保留共享 `.agents/` 目录。
+- 内置角色源（`assets/agents/*.md`）改用标准相对 Skill 链接 `../skills/<名称>/SKILL.md`（继续兼容旧版 `{{SKILL:名称}}` 个人角色源），消除 `.agents/agents/` 中未渲染占位符并使 Antigravity 直接可用。
+- 新增 Antigravity 自动格式化 Hook 支持：按命名顶层对象与扁平 `Stop` 数组语义合并 `.agents/hooks.json`（保留用户其他命名 Hook 及 `enabled` 开关），并在 `my-format/run.mjs` 补充 `continuationActive`、`executionNum`、`fullyIdle`、`error` 与 `terminationReason` 守卫。
+- 合入 `0.0.16-beta.1`、`0.0.16-beta.2` 与后续修复：MiniMax Code / Qoder CLI / Qoder CLI CN / DeepSeek Harness 适配、`my-render-design-html` 外链基座与 `my-create-prd` 零构建原型增强、Windows 链接与共享规则兼容、以及 `.gitignore` 受管区块保留 `.agents/rules/` 版本追踪。
+
 ## 0.0.16-beta.2 — 2026-12-01
 
 - 本次为 patch beta，使用 npm `beta` 标签；稳定版 `latest` 保持 `0.0.15`。

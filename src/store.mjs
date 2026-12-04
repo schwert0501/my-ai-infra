@@ -10,7 +10,7 @@ import { hasRetiredPromptLibrary, retiredPrompts } from './retired-prompts.mjs';
 import { pathInspector, inspectEntry, backupEntry, installEntry, restoreEntry } from './conflicts.mjs';
 import { snapshot, equalEntry, putEntry } from './entries.mjs';
 import { randomUUID } from 'node:crypto';
-import { parseAgent, agentCatalog, addAgentEntries } from './agents.mjs';
+import { parseAgent, agentCatalog, addAgentEntries, renderAgentSource } from './agents.mjs';
 
 export const PACKAGE = fileURLToPath(new URL('../', import.meta.url));
 export const CORE = BUILTINS.filter(s => s.default).map(s => s.name);
@@ -252,7 +252,7 @@ export async function setup(home, tools = ['codex'], toolHome = os.homedir(), sk
     for (const agent of agents) {
       const source = `${ASSET_ROOT}/agents/${agent.name}.md`;
       // Global role sources are also managed centrally; native files are derived.
-      addFile(desired,source,agent.content);
+      addFile(desired,source,renderAgentSource(agent));
       addAgentEntries(desired, agent, tools, true);
     }
     const extensions = await extensionCatalog(home);

@@ -32,6 +32,7 @@
 | Qoder CLI | `.qoder/agents/code-review.md` 普通镜像 | `~/.qoder/agents/code-review.md` |
 | Qoder CLI CN | 共用项目 `.qoder/agents/code-review.md` | `~/.qoder-cn/agents/code-review.md` |
 | DeepSeek Harness | Preset 注册暂未接入 | Preset 注册暂未接入 |
+| Antigravity | `.agents/agents/code-review.md` 直接复用源文件 | 全局 `~/.gemini/config/agents/` 暂未接入 |
 
 Copilot 的项目文件同时适用于支持自定义 Agent 的 IDE；用户级 IDE 入口由各 IDE 管理，不能将 CLI 目录视为所有 IDE 的全局目录。Copilot CLI 同名个人角色优先于项目角色；需要项目版本时检查 `/agent` 的来源。
 

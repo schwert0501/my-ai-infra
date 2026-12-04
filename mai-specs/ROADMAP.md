@@ -9,6 +9,7 @@
 
 | 需求 | 标题 | 优先级 | 说明 |
 |---|---|---|---|
+| 986 | [接入 Google Antigravity 工程规范](986-antigravity-adapter/BRIEF.md) | P1 | 按最小扩展原则复用 .agents/ 规则、Skill 与项目角色，接入 .agents/hooks.json 自动格式化及 Stop 负载守卫；304 项测试、9 组浏览器与 17 组安装包检查（含 Codex/Claude 发现）通过；dev，Antigravity 真实 Stop Hook 事件触发与独立代码评审待办。 |
 | 987 | [Windows 链接与共享规则兼容](987-windows-link-compat/BRIEF.md) | P1 | 规格：simple；Windows 上 init/doctor 正确识别 mai 自建链接与已有 CLAUDE.md→AGENTS.md 共享关系；review，Windows 11 与 macOS 全量 `npm run verify` 及安装包验收通过。 |
 | 988 | [项目规则正文纳入版本管理](988-rules-source-tracking/BRIEF.md) | P1 | 规格：standard；装配的 .gitignore 受管区块不再忽略 .agents/rules/，已有项目同步时移除旧规则；review，macOS 全量 `npm run verify`（296 项）通过。 |
 | 989 | [技术方案 HTML 审阅版宿主样式自适应与组件基座固化](989-adaptive-design-html/BRIEF.md) | P1 | 规格：standard；实现与本仓自举完成，含渐进式披露与视口懒渲染优化；294 项测试、9 组浏览器、14 组安装包检查通过；dev，独立代码评审及跨宿主模型行为评测待办。 |

@@ -234,6 +234,9 @@ try {
   const minimaxHook = JSON.parse(await fs.readFile(path.join(formatProject, '.minimax/hooks.json'), 'utf8'));
   const minimaxHandler = minimaxHook.hooks.Stop.flatMap(group => group.hooks).find(item => item.command.endsWith(' --my-ai-infra-format'));
   ensure(minimaxHandler && minimaxHandler.timeout === 10, 'MiniMax Code format Hook registration is invalid');
+  const agyHook = JSON.parse(await fs.readFile(path.join(formatProject, '.agents/hooks.json'), 'utf8'));
+  const agyHandler = agyHook['my-ai-infra-format']?.Stop?.find(item => item.command.endsWith(' --my-ai-infra-format'));
+  ensure(agyHandler && agyHandler.timeout === 30, 'Antigravity format Hook registration is invalid');
   await fs.access(path.join(formatProject, 'formatted.txt')).then(() => { throw Error('Init ran formatting unexpectedly'); }, error => { if (error.code !== 'ENOENT') throw error; });
   const formatHook = path.join(formatProject, '.agents/hooks/my-format/run.mjs');
   const formatted = await runFormatHook(formatHook, temp);

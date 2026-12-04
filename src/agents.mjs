@@ -4,9 +4,10 @@ import { ADAPTERS, toolPaths } from './tool-adapters.mjs';
 import { read } from './fs.mjs';
 
 const validName = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 64;
+const sourceSkillLink = skill => `../skills/${encodeURIComponent(skill)}/SKILL.md`;
 export const AGENT_TOOLS = toolPaths('agents');
 export const GLOBAL_AGENT_TOOLS = toolPaths('agents', 'global');
-export const AGENT_FORMATS = Object.keys(GLOBAL_AGENT_TOOLS);
+export const AGENT_FORMATS = [...new Set([...Object.keys(AGENT_TOOLS), ...Object.keys(GLOBAL_AGENT_TOOLS)])];
 // MiniMax Code registers a custom Agent as a directory with its own agent.md.
 export const agentFilename = (tool, name) => tool === 'codex' ? `${name}.toml` : tool === 'copilot' ? `${name}.agent.md` : tool === 'mcode' ? `${name}/agent.md` : `${name}.md`;
 
@@ -20,11 +21,19 @@ export function parseAgent(content, expectedName) {
     header[field[1]] = JSON.parse(field[2]);
   }
   if (!validName(header.name) || header.name !== expectedName || typeof header.description !== 'string' || !header.description.trim() || !Array.isArray(header.skills) || !header.skills.every(validName) || new Set(header.skills).size !== header.skills.length) throw Error(`Invalid Agent metadata: ${expectedName}`);
-  const body = match[2].trim();
+  const rawBody = match[2].trim();
+  for (const [, skill] of rawBody.matchAll(/\{\{SKILL:([^}]+)\}\}/g)) if (!header.skills.includes(skill)) throw Error(`Undeclared Agent Skill: ${skill}`);
+  for (const [, raw] of rawBody.matchAll(/\]\(\.\.\/skills\/([^/)]+)\/SKILL\.md\)/g)) {
+    const skill = decodeURIComponent(raw);
+    if (!header.skills.includes(skill)) throw Error(`Undeclared Agent Skill: ${skill}`);
+  }
+  let body = rawBody;
+  for (const skill of header.skills) body = body.replaceAll(`](${sourceSkillLink(skill)})`, `]({{SKILL:${skill}}})`);
   for (const skill of header.skills) if (!body.includes(`{{SKILL:${skill}}}`)) throw Error(`Agent ${expectedName} must reference Skill ${skill}`);
-  for (const [, skill] of body.matchAll(/\{\{SKILL:([^}]+)\}\}/g)) if (!header.skills.includes(skill)) throw Error(`Undeclared Agent Skill: ${skill}`);
   return { ...header, body, content };
 }
+
+export const renderAgentSource = agent => agent.content.replace(/\{\{SKILL:([^}]+)\}\}/g, (_, skill) => sourceSkillLink(skill));
 
 export async function agentCatalog(home) {
   const result = [];
@@ -41,12 +50,12 @@ export function renderAgent(agent, tool, skillPath) {
   });
   const quote = JSON.stringify;
   if (tool === 'codex') return `name = ${quote(agent.name)}\ndescription = ${quote(agent.description)}\ndeveloper_instructions = ${quote(body + '\n')}\n`;
-  const extra = tool === 'qoder' ? `model: inherit\nskills: ${quote(agent.skills)}\n` : tool === 'claudecode' || tool === 'mcode' ? `skills: ${quote(agent.skills)}\n` : tool === 'copilot' ? 'include-custom-instructions: true\n' : '';
+  const extra = tool === 'qoder' ? `model: inherit\nskills: ${quote(agent.skills)}\n` : ['claudecode', 'mcode', 'antigravity'].includes(tool) ? `skills: ${quote(agent.skills)}\n` : tool === 'copilot' ? 'include-custom-instructions: true\n' : '';
   return `---\nname: ${quote(agent.name)}\ndescription: ${quote(agent.description)}\n${extra}---\n\n${body}\n`;
 }
 
 export function isManagedAgentPath(relative) {
-  for (const prefix of ['.agents/agents', ...Object.values(AGENT_TOOLS)]) {
+  for (const prefix of new Set(['.agents/agents', ...Object.values(AGENT_TOOLS)])) {
     if (!relative.startsWith(prefix + '/')) continue;
     const suffix = prefix === AGENT_TOOLS.codex ? '.toml' : prefix === AGENT_TOOLS.copilot ? '.agent.md' : '.md';
     const filename = relative.slice(prefix.length + 1);
@@ -62,6 +71,10 @@ export function addAgentEntries(desired, agent, tools, global = false) {
   for (const tool of tools) {
     const adapter = ADAPTERS[tool], directory = adapter.agents[scope];
     if (!directory) continue;
+    if (adapter.agents.mode === 'source') {
+      if (directory !== `${ASSET_ROOT}/agents`) throw Error('Invalid shared Agent root');
+      continue;
+    }
     const target = `${directory}/${agentFilename(tool, agent.name)}`;
     const skillRoot = adapter.agents.mode === 'file' ? adapter.skills[scope] : SKILL_SOURCE;
     const text = renderAgent(agent, tool, skill => linkTarget(target, `${skillRoot}/${skill}/SKILL.md`));
