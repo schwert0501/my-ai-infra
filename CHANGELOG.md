@@ -6,6 +6,7 @@
 - 新增腾讯 WorkBuddy 统一工具适配（工具 ID `workbuddy`，别名 `codebuddy`、`codebuddy-code`、`workbuddy-code`），选中后同时装配 `.codebuddy` 与 `.workbuddy` 两套目录（含全局 `~/.codebuddy` 与 `~/.workbuddy`），一次选择覆盖 WorkBuddy Code CLI / IDE 与桌面端。
 - 项目规则直接复用根目录 `AGENTS.md -> .agents/rules/AGENTS.md`；项目与全局 Skill 采用目录软链接；自定义子代理从单一 `.agents/.generated/workbuddy/agents/<名称>.md`（`model: inherit` + `skills` 数组）镜像为受管普通文件至两套目录，绕开宿主对外部软链接的拦截。
 - 新增 WorkBuddy 自动格式化 Hook 支持：在 `.codebuddy/settings.json` 与 `.workbuddy/settings.json` 同步合并 `Stop` 分组条目（`timeout: 30`），保留两套目录的用户配置与其他 Hook；取消工具时采用受管文件撤回（`cleanup: []`），完整保留用户文件。
+- 已发布到 npm `beta` 与 GitHub prerelease。309 项自动化测试、9 组浏览器回归、17 组实际安装包验收（含 Codex / Claude 真实发现）及发布后固定版本隔离 `npx` 验收全部通过；稳定版 `latest` 保持 `0.0.16`。
 
 ## 0.0.16 — 2026-12-04
 
