@@ -23,6 +23,8 @@
 
 `0.0.16` 已于 2026-12-04 经用户授权发布到 npm `latest` 与 GitHub Release。304 项自动化测试、9 组浏览器回归与 17 组实际安装包验收（含 Codex 16 个 Skill 与 Claude SDK 项目 Skill/角色真实发现）全部通过；发布后完成 registry `dist-tags.latest`、`integrity`、下载包 SHA-256 及隔离固定版本 `npx` 安装、Antigravity / Codex 初始化、`.agents/hooks.json` Stop Hook 执行、`doctor` 与 Web 鉴权检查。源码标签 `v0.0.16` 指向 `1302572e593cce8d4b1c2f8ddd019b55a85e66e5`，见 [GitHub Release](https://github.com/shanggqm/my-ai-infra/releases/tag/v0.0.16)。tarball SHA-256 为 `001f91d06a08d0aefd0e9f970ca91165a992e46c4b08a363d0bea234a435b8a0`，共 121 个包内文件，与合入提交逐字节一致，GitHub 附件与 npm 下载包一致。Antigravity / Qoder / DeepSeek 真实宿主事件调度与独立代码评审继续待验，Feature 986 保持 dev；原始复制资产的来源与许可登记继续保留。
 
+`0.0.17-beta.1` 已于 2026-12-08 经用户授权发布到 npm `beta` 与 GitHub prerelease，`latest` 保持 `0.0.16`。309 项自动化测试、9 组浏览器回归与 17 组实际安装包验收（含 Codex 16 个 Skill 与 Claude SDK 项目 Skill/角色真实发现）全部通过；发布后完成 registry `dist-tags`、`integrity`、下载包 SHA-256 及隔离固定版本 `npx` 安装、WorkBuddy / Codex 初始化、`.codebuddy` 与 `.workbuddy` 双目录 Skill/镜像角色/Stop Hook 执行、`doctor` 与 Web 鉴权检查。源码标签 `v0.0.17-beta.1` 指向 `5dc668fbc6c14822469bbb0c210f482a50d7999b`，见 [GitHub 预发布](https://github.com/shanggqm/my-ai-infra/releases/tag/v0.0.17-beta.1)。tarball SHA-256 为 `b2bcc1b6a93e8d43753a223623b01a742f6490d1a5cf3cd405805378b1cb5484`，共 121 个包内文件，与合入提交逐字节一致，GitHub 附件与 npm 下载包一致。WorkBuddy 真机客户端实际发现与事件调度、独立代码评审继续待验，Feature 985 保持 dev；原始复制资产的来源与许可登记继续保留。
+
 ## 发布前的负责人事项
 
 - 决定发行版本和 dist-tag，确认该 npm 名称/版本可由当前账号发布。
