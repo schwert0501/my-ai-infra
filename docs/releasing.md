@@ -1,6 +1,6 @@
 # 发布指南
 
-本次发行版本：`@easyuseai/my-ai-infra@0.0.16`，目标 dist-tag 为 `latest`（上一稳定版为 `0.0.15`，此前预发布为 `0.0.16-beta.1` / `0.0.16-beta.2`）。用户已于 2026-12-04 明确授权完成验收后提交并发布 `0.0.16` 正式 patch 版。发布后以 npm registry 的版本和 integrity 核验结果为准。本指南的检查不会自动发布、登录、提交 Git 或创建标签。
+本次发行版本：`@easyuseai/my-ai-infra@0.0.17-beta.1`，目标 dist-tag 为 `beta`（稳定版 `latest` 保持 `0.0.16`）。用户已于 2026-12-08 明确授权发布 `0.0.17-beta.1` 供本地测试验证。发布后以 npm registry 的版本和 integrity 核验结果为准。本指南的检查不会自动发布、登录、提交 Git 或创建标签。
 
 
 `0.0.9` 已于 2026-10-15 发布到 npm，`latest` 与 registry integrity 已核验。213 项自动化测试、浏览器回归、Codex/Claude 发现检查及发布后的固定版本安装、四工具 init、doctor、Web 检查通过；宿主模型行为评测未执行。源码标签为 `v0.0.9`，对应提交 `2215f1f270fdc9a0ece8008b8555c34ccd96eb62`，见 [GitHub Release](https://github.com/shanggqm/my-ai-infra/releases/tag/v0.0.9)。
